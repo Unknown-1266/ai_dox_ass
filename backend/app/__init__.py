@@ -1,0 +1,1 @@
+# LexiVault FastAPI NLP Backend

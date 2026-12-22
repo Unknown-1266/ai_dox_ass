@@ -1,0 +1,31 @@
+# Python backend
+backend/.venv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.env
+
+# Next.js / Node frontend
+node_modules/
+frontend/node_modules/
+frontend/.next/
+.next/
+frontend/out/
+out/
+frontend/.env.local
+frontend/.env.*.local
+frontend/next-env.d.ts
+*.tsbuildinfo
+
+# Keep example env files tracked
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log

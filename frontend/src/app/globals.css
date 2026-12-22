@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f1f2f6;
+  --panel: #ffffff;
+  --page: #fffefb;
+  --ink: #101a33;
+  --mute: #59627a;
+  --line: #dfe1ea;
+  --acc: #14264f;
+  --acc-ink: #ffffff;
+  --accsoft: #f1e8d2;
+  --gold: #b8913f;
+  --hi: #c62f3d;
+  --hisoft: #fbe9eb;
+  --med: #b86a00;
+  --medsoft: #fdf1dc;
+  --lo: #1f7a52;
+  --losoft: #e2f4ea;
+  --font-sans-active: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif-active: "Newsreader", Georgia, "Times New Roman", serif;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0a0f1f;
+  --panel: #111a33;
+  --page: #151f3b;
+  --ink: #ecebe6;
+  --mute: #9aa3bd;
+  --line: #263152;
+  --acc: #d8b66a;
+  --acc-ink: #0a0f1f;
+  --accsoft: #2a2c40;
+  --gold: #d8b66a;
+  --hi: #ff8590;
+  --hisoft: #3a1f26;
+  --med: #f0b255;
+  --medsoft: #3a2e17;
+  --lo: #62d49b;
+  --losoft: #16332a;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--line);
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans-active);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-legal-serif {
+  font-family: var(--font-serif-active);
+}
+
+@keyframes pageFlash {
+  0% {
+    box-shadow: 0 0 0 0 var(--gold);
+  }
+  35% {
+    box-shadow: 0 0 0 3px var(--gold);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.flash-highlight {
+  animation: pageFlash 1.2s ease-out;
+}

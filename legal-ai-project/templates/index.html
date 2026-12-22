@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Legal Document AI Associate</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f1f2f6;
+            --panel: #fff;
+            --page: #fffefb;
+            --ink: #101a33;
+            --mute: #59627a;
+            --line: #dfe1ea;
+            --acc: #14264f;
+            --acc-ink: #fff;
+            --accsoft: #f1e8d2;
+            --gold: #b8913f;
+            --hi: #c62f3d;
+            --hisoft: #fbe9eb;
+            --med: #b86a00;
+            --medsoft: #fdf1dc;
+            --lo: #1f7a52;
+            --losoft: #e2f4ea;
+            --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            color-scheme: light
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0a0f1f;
+                --panel: #111a33;
+                --page: #151f3b;
+                --ink: #ecebe6;
+                --mute: #9aa3bd;
+                --line: #263152;
+                --acc: #d8b66a;
+                --acc-ink: #0a0f1f;
+                --accsoft: #2a2c40;
+                --gold: #d8b66a;
+                --hi: #ff8590;
+                --hisoft: #3a1f26;
+                --med: #f0b255;
+                --medsoft: #3a2e17;
+                --lo: #62d49b;
+                --losoft: #16332a;
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #0a0f1f;
+            --panel: #111a33;
+            --page: #151f3b;
+            --ink: #ecebe6;
+            --mute: #9aa3bd;
+            --line: #263152;
+            --acc: #d8b66a;
+            --acc-ink: #0a0f1f;
+            --accsoft: #2a2c40;
+            --gold: #d8b66a;
+            --hi: #ff8590;
+            --hisoft: #3a1f26;
+            --med: #f0b255;
+            --medsoft: #3a2e17;
+            --lo: #62d49b;
+            --losoft: #16332a;
+            color-scheme: dark
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 15px/1.55 var(--sans);
+            -webkit-font-smoothing: antialiased
+        }
+
+        button {
+            font: inherit;
+            color: inherit;
+            cursor: pointer
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--acc);
+            outline-offset: 2px
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px clamp(16px, 3vw, 32px);
+            border-bottom: 1px solid var(--line);
+            background: var(--panel);
+            border-bottom: 2px solid var(--gold);
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            z-index: 5
+        }
+
+        .logo {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: var(--acc);
+            box-shadow: 0 0 0 2px var(--gold);
+            display: grid;
+            place-items: center
+        }
+
+        .logo svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--acc-ink)
+        }
+
+        header h1 {
+            font-size: 15px;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: -.01em
+        }
+
+        header .sp {
+            flex: 1
+        }
+
+        .ghost {
+            background: none;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink)
+        }
+
+        .ghost:hover {
+            background: var(--accsoft)
+        }
+
+        main {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: clamp(16px, 3vw, 32px)
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        /* upload */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: clamp(24px, 5vw, 64px);
+            align-items: center;
+            min-height: 62vh
+        }
+
+        .hero h2 {
+            font: 500 clamp(34px, 5vw, 56px)/1.05 var(--serif);
+            letter-spacing: -.02em;
+            margin: 0 0 16px
+        }
+
+        .hero p {
+            color: var(--mute);
+            font-size: 17px;
+            max-width: 46ch;
+            margin: 0 0 22px
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .chip {
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 99px;
+            background: var(--accsoft);
+            color: var(--acc)
+        }
+
+        .drop {
+            border: 2px dashed var(--line);
+            border-radius: 18px;
+            background: var(--panel);
+            padding: 40px 24px;
+            text-align: center;
+            transition: .15s
+        }
+
+        .drop.over {
+            border-color: var(--acc);
+            background: var(--accsoft)
+        }
+
+        .drop svg {
+            width: 40px;
+            height: 40px;
+            stroke: var(--acc);
+            margin-bottom: 8px
+        }
+
+        .drop h3 {
+            margin: 0 0 4px;
+            font-size: 18px
+        }
+
+        .drop p {
+            margin: 0 0 18px;
+            font-size: 14px;
+            color: var(--mute)
+        }
+
+        .btn {
+            background: var(--acc);
+            color: var(--acc-ink);
+            border: 0;
+            border-radius: 10px;
+            padding: 11px 20px;
+            font-weight: 700
+        }
+
+        .btn:hover {
+            filter: brightness(1.08)
+        }
+
+        .btn.sec {
+            background: none;
+            color: var(--acc);
+            border: 1px solid var(--line)
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap
+        }
+
+        .note {
+            font-size: 12.5px;
+            color: var(--mute);
+            margin-top: 16px
+        }
+
+        /* loading */
+        .load {
+            max-width: 460px;
+            margin: 12vh auto;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 28px
+        }
+
+        .load h3 {
+            margin: 0 0 4px
+        }
+
+        .load p {
+            margin: 0 0 18px;
+            color: var(--mute);
+            font-size: 14px
+        }
+
+        .bar {
+            height: 6px;
+            background: var(--line);
+            border-radius: 9px;
+            overflow: hidden;
+            margin-bottom: 18px
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: var(--acc);
+            transition: width .5s
+        }
+
+        .st {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            padding: 5px 0;
+            color: var(--mute);
+            font-size: 14px
+        }
+
+        .st b {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid var(--line);
+            flex: none;
+            display: grid;
+            place-items: center;
+            font-size: 11px
+        }
+
+        .st.on {
+            color: var(--ink)
+        }
+
+        .st.on b {
+            border-color: var(--acc)
+        }
+
+        .st.done {
+            color: var(--ink)
+        }
+
+        .st.done b {
+            background: var(--lo);
+            border-color: var(--lo);
+            color: #fff
+        }
+
+        /* workspace */
+        .top {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 16px
+        }
+
+        .top h2 {
+            margin: 0;
+            font-size: 18px;
+            flex: 1;
+            min-width: 200px
+        }
+
+        .top small {
+            display: block;
+            color: var(--mute);
+            font-weight: 500;
+            font-size: 13px
+        }
+
+        .seg {
+            display: inline-flex;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            overflow: hidden;
+            background: var(--panel)
+        }
+
+        .seg button {
+            border: 0;
+            background: none;
+            padding: 7px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--mute)
+        }
+
+        .seg button[aria-pressed=true] {
+            background: var(--acc);
+            color: var(--acc-ink)
+        }
+
+        .ws {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(360px, .9fr);
+            gap: 20px;
+            align-items: start
+        }
+
+        .doc {
+            background: var(--page);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: clamp(20px, 4vw, 44px);
+            max-height: calc(100vh - 150px);
+            overflow: auto;
+            font-family: var(--serif);
+            font-size: 17px;
+            line-height: 1.65
+        }
+
+        .doc h3.t {
+            font: 600 22px var(--serif);
+            text-align: center;
+            margin: 0 0 4px
+        }
+
+        .doc .sub {
+            text-align: center;
+            color: var(--mute);
+            font-size: 14px;
+            margin-bottom: 26px;
+            font-family: var(--sans)
+        }
+
+        .cl {
+            display: grid;
+            grid-template-columns: 44px 1fr;
+            gap: 4px;
+            padding: 10px 12px;
+            margin: 0 -12px 6px;
+            border-radius: 8px;
+            border-left: 4px solid transparent;
+            cursor: default
+        }
+
+        .cl .n {
+            font: 600 13px var(--sans);
+            color: var(--mute);
+            padding-top: 5px
+        }
+
+        .cl h4 {
+            margin: 0 0 2px;
+            font: 700 13px var(--sans);
+            color: var(--mute)
+        }
+
+        .cl p {
+            margin: 0
+        }
+
+        .cl.r {
+            cursor: pointer
+        }
+
+        .cl.r.high {
+            background: var(--hisoft);
+            border-color: var(--hi)
+        }
+
+        .cl.r.medium {
+            background: var(--medsoft);
+            border-color: var(--med)
+        }
+
+        .cl.r.low {
+            background: var(--losoft);
+            border-color: var(--lo)
+        }
+
+        .cl.flash {
+            animation: fl .9s
+        }
+
+        @keyframes fl {
+            30% {
+                box-shadow: 0 0 0 3px var(--acc)
+            }
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            position: sticky;
+            top: calc(70px + env(safe-area-inset-top, 0px));
+            display: flex;
+            flex-direction: column;
+            max-height: calc(100vh - 100px)
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--line);
+            padding: 0 8px;
+            overflow-x: auto
+        }
+
+        .tabs button {
+            background: none;
+            border: 0;
+            padding: 13px 12px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--mute);
+            border-bottom: 2px solid transparent;
+            white-space: nowrap
+        }
+
+        .tabs button[aria-selected=true] {
+            color: var(--ink);
+            border-color: var(--acc)
+        }
+
+        .tabs .ct {
+            font-size: 11px;
+            background: var(--hisoft);
+            color: var(--hi);
+            border-radius: 9px;
+            padding: 1px 6px;
+            margin-left: 4px
+        }
+
+        .body {
+            padding: 18px;
+            overflow: auto;
+            flex: 1;
+            min-height: 320px
+        }
+
+        .body h5 {
+            margin: 18px 0 6px;
+            font-size: 13px;
+            color: var(--mute);
+            font-weight: 700
+        }
+
+        .body h5:first-child {
+            margin-top: 0
+        }
+
+        .body ul {
+            margin: 0;
+            padding-left: 18px
+        }
+
+        .body li {
+            margin-bottom: 5px
+        }
+
+        .sum {
+            font-size: 15.5px
+        }
+
+        .kv {
+            display: grid;
+            grid-template-columns: 130px 1fr;
+            gap: 10px 14px;
+            margin: 0
+        }
+
+        .kv dt {
+            color: var(--mute);
+            font-size: 13.5px
+        }
+
+        .kv dd {
+            margin: 0;
+            font-weight: 600
+        }
+
+        .score {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px
+        }
+
+        .score div {
+            flex: 1;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+            font-size: 12.5px;
+            font-weight: 600
+        }
+
+        .score b {
+            display: block;
+            font-size: 24px;
+            line-height: 1.1
+        }
+
+        .s-hi {
+            background: var(--hisoft);
+            color: var(--hi)
+        }
+
+        .s-med {
+            background: var(--medsoft);
+            color: var(--med)
+        }
+
+        .s-lo {
+            background: var(--losoft);
+            color: var(--lo)
+        }
+
+        .risk {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            overflow: hidden
+        }
+
+        .risk>button {
+            width: 100%;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            background: none;
+            border: 0;
+            padding: 12px;
+            text-align: left
+        }
+
+        .risk .tag {
+            font-size: 11.5px;
+            font-weight: 700;
+            border-radius: 6px;
+            padding: 2px 8px
+        }
+
+        .risk .tt {
+            flex: 1;
+            font-weight: 600;
+            font-size: 14px
+        }
+
+        .risk .ex {
+            padding: 0 12px 12px;
+            font-size: 14px;
+            color: var(--mute);
+            display: none
+        }
+
+        .risk.open .ex {
+            display: block
+        }
+
+        .risk .ex q {
+            display: block;
+            color: var(--ink);
+            font-family: var(--serif);
+            font-size: 15px;
+            margin: 6px 0;
+            quotes: none;
+            border-left: 3px solid var(--line);
+            padding-left: 10px
+        }
+
+        .link {
+            background: none;
+            border: 0;
+            color: var(--acc);
+            font-weight: 700;
+            padding: 0;
+            font-size: 13px
+        }
+
+        .chat {
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .msg {
+            max-width: 88%;
+            padding: 10px 13px;
+            border-radius: 14px;
+            font-size: 14.5px
+        }
+
+        .msg.u {
+            align-self: flex-end;
+            background: var(--acc);
+            color: var(--acc-ink);
+            border-bottom-right-radius: 4px
+        }
+
+        .msg.a {
+            align-self: flex-start;
+            background: var(--bg);
+            border-bottom-left-radius: 4px
+        }
+
+        .src {
+            display: inline-block;
+            margin: 6px 6px 0 0;
+            font-size: 12px;
+            font-weight: 700;
+            background: var(--accsoft);
+            color: var(--acc);
+            border: 0;
+            border-radius: 6px;
+            padding: 2px 8px
+        }
+
+        .sugg {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 4px
+        }
+
+        .sugg button {
+            font-size: 12.5px;
+            border: 1px solid var(--line);
+            background: var(--panel);
+            border-radius: 99px;
+            padding: 4px 11px
+        }
+
+        .sugg button:hover {
+            background: var(--accsoft)
+        }
+
+        .ask {
+            display: flex;
+            gap: 8px;
+            padding: 12px;
+            border-top: 1px solid var(--line)
+        }
+
+        .ask input {
+            flex: 1;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font: inherit;
+            background: var(--bg);
+            color: var(--ink);
+            min-width: 0
+        }
+
+        .disc {
+            font-size: 12px;
+            color: var(--mute);
+            padding: 10px 18px;
+            border-top: 1px solid var(--line);
+            background: var(--bg);
+            border-radius: 0 0 14px 14px
+        }
+
+        @media (max-width:900px) {
+
+            .hero,
+            .ws {
+                grid-template-columns: 1fr
+            }
+
+            .panel {
+                position: static;
+                max-height: none
+            }
+
+            .doc {
+                max-height: 70vh
+            }
+
+            .hero {
+                min-height: 0
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important;
+                transition: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M12 3v18M5 7h14M5 7l-3 7a3.5 3.5 0 0 0 6 0L5 7zm14 0l-3 7a3.5 3.5 0 0 0 6 0l-3-7z" />
+            </svg></div>
+        <h1>Legal Document AI Associate</h1><span class="sp"></span>
+        <button class="ghost" id="newDoc" class="hidden">New document</button>
+        <button class="ghost" id="theme" aria-label="Toggle dark mode">Dark mode</button>
+    </header>
+    <main>
+        <section id="vUp" class="hero">
+            <div>
+                <h2>Understand a contract before you sign it.</h2>
+                <p>Upload an agreement and get a plain-language summary, the key dates and amounts, and the clauses
+                    worth a second look. Then ask it questions.</p>
+                <div class="chips"><span class="chip">PDF</span><span class="chip">Word</span><span class="chip">Scanned
+                        pages</span></div>
+            </div>
+            <div>
+                <div class="drop" id="drop">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
+                    </svg>
+                    <h3>Drop your document here</h3>
+                    <p>or choose a file from your device</p>
+                    <div class="row"><button class="btn" id="pick">Choose file</button><button class="btn sec"
+                            id="sample">Try a sample rental agreement</button></div>
+                    <input type="file" id="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" hidden>
+                </div>
+                <p class="note">This demo runs in your browser with a built-in sample. In the full project, the Flask
+                    backend does the real extraction and analysis.</p>
+            </div>
+        </section>
+
+        <section id="vLoad" class="load hidden">
+            <h3>Reading your document</h3>
+            <p id="fname">Rental_Agreement_Sample.pdf</p>
+            <div class="bar"><i id="bar"></i></div>
+            <div id="steps"></div>
+        </section>
+
+        <section id="vRes" class="hidden">
+            <div class="top">
+                <h2 id="dtitle">Residential Rental Agreement<small>7 clauses found · Sample document</small></h2>
+                <div class="seg" role="group" aria-label="Review as">
+                    <button id="pT" aria-pressed="true">I’m the tenant</button><button id="pL" aria-pressed="false">I’m
+                        the landlord</button>
+                </div>
+                <button class="ghost" id="exp">Export report</button>
+            </div>
+            <div class="ws">
+                <article class="doc" id="doc"></article>
+                <aside class="panel">
+                    <div class="tabs" role="tablist" id="tabs">
+                        <button role="tab" data-t="sum" aria-selected="true">Summary</button>
+                        <button role="tab" data-t="key" aria-selected="false">Key details</button>
+                        <button role="tab" data-t="risk" aria-selected="false">Risky clauses<span class="ct"
+                                id="rc"></span></button>
+                        <button role="tab" data-t="chat" aria-selected="false">Ask</button>
+                    </div>
+                    <div class="body" id="body"></div>
+                    <form class="ask hidden" id="askf"><input id="q" placeholder="Ask about this document…"
+                            aria-label="Question"><button class="btn">Send</button></form>
+                    <div class="disc">This tool explains documents. It is not legal advice. Consult a qualified lawyer
+                        before you sign.</div>
+                </aside>
+            </div>
+        </section>
+    </main>
+    <script>
+        const CL = [
+            { id: 1, no: "1", t: "Parties and property", x: "This agreement is made on 1 November 2026 between Mr. Arun Kumar (the “Landlord”) and Ms. Priya Raman (the “Tenant”) for the residential flat at 14, Race Course Road, Coimbatore.", c: "Parties", r: { T: "low", L: "low" } },
+            { id: 2, no: "2", t: "Term and rent", x: "The tenancy runs for eleven (11) months from 1 November 2026. The Tenant shall pay monthly rent of ₹18,000 on or before the 5th of each month.", c: "Payment", r: { T: "low", L: "low" } },
+            { id: 3, no: "3", t: "Security deposit", x: "The Tenant has paid a security deposit of ₹90,000, which is interest-free. The Landlord may deduct any amount he considers necessary for damages before refund, and shall refund the balance within 60 days of vacating.", c: "Deposit", r: { T: "medium", L: "low" }, w: { T: "The deposit is five months’ rent, and the Landlord alone decides what counts as damage. Refund can take up to 60 days.", L: "Standard protection for you. A clear damage list would avoid disputes." } },
+            { id: 4, no: "4", t: "Rent revision", x: "On renewal, the Landlord may increase the rent by up to fifteen percent (15%) at his sole discretion.", c: "Renewal", r: { T: "medium", L: "low" }, w: { T: "A 15% increase is at the Landlord’s sole discretion. The Tenant has no say in the new rent.", L: "Gives you flexibility on renewal." } },
+            { id: 5, no: "5", t: "Late payment", x: "If rent is not paid by the due date, the Tenant shall pay interest at three percent (3%) per month on the overdue amount.", c: "Penalty", r: { T: "medium", L: "low" }, w: { T: "3% per month works out to 36% a year, which is high for a late rent charge.", L: "Strong deterrent. Very high rates can be challenged as unfair." } },
+            { id: 6, no: "6", t: "Termination", x: "The Landlord may terminate this agreement at any time by giving seven (7) days’ written notice. The Tenant may terminate only after a lock-in period of six (6) months by giving three (3) months’ notice, failing which the security deposit stands forfeited.", c: "Termination", r: { T: "high", L: "low" }, w: { T: "The terms are one-sided. The Landlord can end the tenancy in 7 days, but you need 3 months’ notice and risk losing the full deposit.", L: "Very favourable to you, but a court may see the imbalance as unfair." } },
+            { id: 7, no: "7", t: "Governing law", x: "This agreement is governed by the laws of India. Courts at Coimbatore shall have exclusive jurisdiction over any dispute.", c: "Dispute resolution", r: { T: "low", L: "low" } }];
+        const KEY = [["Document type", "Residential rental agreement"], ["Landlord", "Mr. Arun Kumar"], ["Tenant", "Ms. Priya Raman"], ["Start date", "1 November 2026"], ["Term", "11 months"], ["Monthly rent", "₹18,000, due by the 5th"], ["Security deposit", "₹90,000 (interest-free)"], ["Landlord notice", "7 days"], ["Tenant notice", "3 months, after 6-month lock-in"], ["Governing law", "India, Coimbatore courts"]];
+        const ANS = [
+            [/deposit|refund|forfeit/, "The security deposit is ₹90,000 and carries no interest. The Landlord can deduct for damages and must refund the rest within 60 days of vacating. It is forfeited if the Tenant leaves without the required notice.", [3, 6]],
+            [/terminat|notice|leave|vacat|lock/, "The Landlord can terminate with 7 days’ notice at any time. The Tenant has a 6-month lock-in and must then give 3 months’ notice, or the deposit is forfeited.", [6]],
+            [/increase|revis|renew/, "On renewal, the Landlord may raise the rent by up to 15% at his sole discretion.", [4]],
+            [/late|interest|penalt/, "Overdue rent attracts interest of 3% per month.", [5]],
+            [/rent|pay|amount|much/, "Monthly rent is ₹18,000, payable on or before the 5th of each month, for an 11-month term.", [2]],
+            [/who|part|landlord|tenant|address|flat/, "The agreement is between Mr. Arun Kumar (Landlord) and Ms. Priya Raman (Tenant) for the flat at 14, Race Course Road, Coimbatore.", [1]],
+            [/law|court|dispute|jurisdic/, "Indian law applies, and only the courts at Coimbatore can hear disputes.", [7]]];
+        const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+        let P = "T", tab = "sum", chat = [];
+        const lv = { high: "High", medium: "Medium", low: "Low" };
+        const show = v => ["vUp", "vLoad", "vRes"].forEach(i => $("#" + i).classList.toggle("hidden", i !== v));
+        const risky = () => CL.filter(c => c.r[P] !== "low");
+        function renderDoc() {
+            $("#doc").innerHTML = `<h3 class="t">Residential Rental Agreement</h3><div class="sub">Sample document · clauses highlighted by risk for ${P === "T" ? "the tenant" : "the landlord"}</div>` +
+                CL.map(c => { const k = c.r[P], hl = c.w; return `<div class="cl ${hl ? "r " + k : ""}" id="c${c.id}" ${hl ? `tabindex="0" role="button" data-id="${c.id}"` : ""}><div class="n">${c.no}</div><div><h4>${c.t}</h4><p>${c.x}</p></div></div>` }).join("");
+            $$("#doc .r").forEach(e => { const go = () => { setTab("risk"); const el = $("#rk" + e.dataset.id); if (el) { el.classList.add("open"); el.scrollIntoView({ block: "nearest", behavior: "smooth" }) } }; e.onclick = go; e.onkeydown = ev => { if (ev.key === "Enter") go() } });
+            $("#rc").textContent = risky().length;
+        }
+        function jump(id) { const e = $("#c" + id); e.scrollIntoView({ behavior: "smooth", block: "center" }); e.classList.remove("flash"); void e.offsetWidth; e.classList.add("flash") }
+        function setTab(t) { tab = t; $$("#tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.t === t)); $("#askf").classList.toggle("hidden", t !== "chat"); renderBody() }
+        function renderBody() {
+            const b = $("#body");
+            if (tab === "sum") { const n = risky().length; b.innerHTML = `<div class="sum"><h5>What this is</h5><p>An 11-month residential lease for a flat in Coimbatore at ₹18,000 a month, with a ₹90,000 security deposit.</p><h5>What each side must do</h5><ul><li>Tenant pays rent by the 5th and keeps the flat in good condition.</li><li>Landlord returns the deposit within 60 days of move-out, less any damage deductions.</li></ul><h5>What to watch</h5><p>${P === "T" ? "The termination, late-interest and rent-revision terms lean heavily toward the landlord. The notice mismatch (7 days against 3 months) is the biggest concern." : "The terms strongly favour you. Some clauses are so one-sided that a court might not enforce them as written."}</p><p><button class="link" data-go="risk">See ${n} flagged clause${n === 1 ? "" : "s"}</button></p></div>` }
+            if (tab === "key") { b.innerHTML = `<dl class="kv">${KEY.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>` }
+            if (tab === "risk") {
+                const R = risky(), h = R.filter(c => c.r[P] === "high").length, m = R.length - h;
+                b.innerHTML = `<div class="score"><div class="s-hi"><b>${h}</b>High</div><div class="s-med"><b>${m}</b>Medium</div><div class="s-lo"><b>${CL.length - R.length}</b>Low</div></div>` +
+                    R.map(c => { const k = c.r[P]; return `<div class="risk" id="rk${c.id}"><button aria-expanded="false"><span class="tag s-${k === "high" ? "hi" : "med"}">${lv[k]}</span><span class="tt">Clause ${c.no}: ${c.t}</span></button><div class="ex"><q>${c.x}</q>${c.w[P]}<br><button class="link" data-jump="${c.id}">Show in document</button></div></div>` }).join("");
+                $$(".risk>button").forEach(x => x.onclick = () => { const p = x.parentElement; p.classList.toggle("open"); x.setAttribute("aria-expanded", p.classList.contains("open")) });
+                $$("[data-jump]").forEach(x => x.onclick = () => jump(x.dataset.jump))
+            }
+            if (tab === "chat") {
+                b.innerHTML = `<div class="chat" id="ch">${chat.length ? "" : `<div class="msg a">Ask me anything about this agreement. I answer only from its text and point to the clause.</div><div class="sugg">${["What is the notice period?", "How much is the deposit?", "Can rent go up?"].map(q => `<button data-q="${q}">${q}</button>`).join("")}</div>`}${chat.map(m => `<div class="msg ${m.u ? "u" : "a"}">${m.t}${(m.s || []).map(s => `<button class="src" data-jump="${s}">Clause ${CL.find(c => c.id == s).no}</button>`).join("")}</div>`).join("")}</div>`;
+                $$("[data-q]").forEach(x => x.onclick = () => ask(x.dataset.q)); $$("[data-jump]").forEach(x => x.onclick = () => jump(x.dataset.jump)); b.scrollTop = b.scrollHeight
+            }
+            $$("[data-go]").forEach(x => x.onclick = () => setTab(x.dataset.go));
+        }
+        function ask(q) {
+            q = q.trim(); if (!q) return; chat.push({ u: 1, t: q.replace(/</g, "&lt;") }); const a = ANS.find(([r]) => r.test(q.toLowerCase()));
+            chat.push(a ? { t: a[1], s: a[2] } : { t: "I couldn’t find that in this document. Try asking about rent, deposit, notice or the parties.", s: [] }); renderBody()
+        }
+        $("#askf").onsubmit = e => { e.preventDefault(); ask($("#q").value); $("#q").value = "" };
+        $$("#tabs button").forEach(b => b.onclick = () => setTab(b.dataset.t));
+        function persp(p) { P = p; $("#pT").setAttribute("aria-pressed", p === "T"); $("#pL").setAttribute("aria-pressed", p === "L"); renderDoc(); renderBody() }
+        $("#pT").onclick = () => persp("T"); $("#pL").onclick = () => persp("L");
+        const STEPS = ["Extracting text", "Splitting into clauses", "Finding parties, dates and amounts", "Reviewing risky terms", "Writing the summary"];
+        function analyse(name) {
+            show("vLoad"); $("#fname").textContent = name; $("#bar").style.width = "0";
+            $("#steps").innerHTML = STEPS.map(s => `<div class="st"><b></b>${s}</div>`).join("");
+            const st = $$(".st"); let i = 0;
+            const tick = () => {
+                if (i > 0) st[i - 1].className = "st done", st[i - 1].firstChild.textContent = "✓";
+                if (i < st.length) { st[i].className = "st on"; $("#bar").style.width = ((i + 1) / st.length * 100) + "%"; i++; setTimeout(tick, 650) }
+                else setTimeout(() => { chat = []; P = "T"; persp("T"); setTab("sum"); show("vRes"); $("#newDoc").classList.remove("hidden") }, 400)
+            };
+            tick();
+        }
+        const drop = $("#drop"), file = $("#file");
+        $("#pick").onclick = () => file.click(); $("#sample").onclick = () => analyse("Rental_Agreement_Sample.pdf");
+        file.onchange = () => file.files[0] && analyse(file.files[0].name);
+        ["dragenter", "dragover"].forEach(e => drop.addEventListener(e, x => { x.preventDefault(); drop.classList.add("over") }));
+        ["dragleave", "drop"].forEach(e => drop.addEventListener(e, x => { x.preventDefault(); drop.classList.remove("over") }));
+        drop.addEventListener("drop", x => { const f = x.dataTransfer.files[0]; if (f) analyse(f.name) });
+        $("#newDoc").onclick = () => { show("vUp"); $("#newDoc").classList.add("hidden") };
+        $("#newDoc").classList.add("hidden");
+        $("#exp").onclick = () => {
+            const t = "LEGAL DOCUMENT REPORT\n\n" + KEY.map(k => k.join(": ")).join("\n") + "\n\nFLAGGED CLAUSES (" + (P === "T" ? "tenant" : "landlord") + " view)\n" + risky().map(c => `- Clause ${c.no} ${c.t} [${lv[c.r[P]]}]: ${c.w[P]}`).join("\n") + "\n\nThis report is not legal advice.";
+            const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t], { type: "text/plain" })); a.download = "legal-report.txt"; a.click()
+        };
+        const root = document.documentElement;
+        $("#theme").onclick = () => { const d = root.dataset.theme === "dark" || (!root.dataset.theme && matchMedia("(prefers-color-scheme:dark)").matches); root.dataset.theme = d ? "light" : "dark"; $("#theme").textContent = d ? "Dark mode" : "Light mode" };
+    </script>
+</body>
+
+</html>
